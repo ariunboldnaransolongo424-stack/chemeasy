@@ -380,20 +380,43 @@ mats.appendChild(Object.assign(document.createElement("b"),{textContent:"📚 С
 gr.value=grade;showLv();hello();
 ready(true,"Gemini AI туслах бэлэн боллоо.");
 
-async function send(q,quiz){q=(q||"").trim();if(!q||busy||!smp)return;
+async function send(q,quiz){q=(q||"").trim();if(!q||busy)return;
 var wasQuiz=quizOn;if(quiz)quizOn=true;
 busy=true;lock();ci.value="";add("u",q);var b=add("a","Бодож байна…");turns.push({role:"user",content:q});
 var h=turns.slice(-12);while(h.length&&h[0].role!=="user")h.shift();
 var arr=[{role:"user",content:ctx()}].concat(h.map(function(t){return{role:t.role,content:t.content}}));
 ctl=new AbortController();cs.disabled=false;cs.textContent="Зогсоох";
-try{var r=await smp(arr,{cache:false,modelTier:quizOn?"default":"quick",signal:ctl.signal,onText:function(o){rend(b,o.text);msgs.scrollTop=msgs.scrollHeight}});
-var t=r.text,m=/\[\[LEVEL:(basic|mid|adv)\]\]/.exec(t);
-if(m){level=m[1];quizOn=false;try{localStorage.setItem("ai_level",level)}catch(e){}showLv()}
-rend(b,t);turns.push({role:"assistant",content:t.replace(/\[\[LEVEL:[a-z]*\]\]/g,"").trim()})}
-catch(e){turns.pop();quizOn=wasQuiz;var c=e&&e.code;if(e&&e.text){rend(b,e.text)}else{b.remove()}
-if(c==="not_granted"||c==="sampling_disabled"||c==="not_declared"||c==="capability_disabled"||c==="capability_removed"){smp=null;ready(false,"AI туслахыг ашиглахыг зөвшөөрөөгүй тул идэвхгүй боллоо.")}
-else if(c==="rate_limited"){cn.textContent="Хэт олон хүсэлт гарлаа. Түр хүлээгээд дахин оролдоно уу."}
-else if(c!=="cancelled"){cn.textContent="Алдаа гарлаа. Дахин оролдоно уу."}}
+try{
+  const response = await fetch("/api/chat",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify({
+      message: arr.map(x=>x.content).join("\n")
+    })
+  });
+
+  const data = await response.json();
+
+  var t = data.reply || "Хариулт олдсонгүй.";
+
+  rend(b,t);
+
+  turns.push({
+    role:"assistant",
+    content:t
+  });
+
+}catch(e){
+
+  turns.pop();
+  quizOn=wasQuiz;
+
+  b.remove();
+
+  cn.textContent="Алдаа гарлаа. Дахин оролдоно уу.";
+}
 busy=false;cs.textContent="Илгээх";ctl=null;lock()}
 cs.onclick=function(){if(busy){if(ctl)ctl.abort()}else send(ci.value)};
 ci.onkeydown=function(e){if(e.key==="Enter"&&!e.isComposing){e.preventDefault();if(!busy)send(ci.value)}};

@@ -378,9 +378,7 @@ function hello(){add("a","Сайн байна уу! Би химийн AI тус�
 mats.appendChild(Object.assign(document.createElement("b"),{textContent:"📚 Сургалтын материал:"}));
 ["slide","test","video","podcast","medle"].forEach(function(k){mats.appendChild(mlink(k))});
 gr.value=grade;showLv();hello();
-ready(false,"AI туслахтай холбогдож байна…");
-(async function(){var s=null;try{if(window.claude&&window.claude.use)s=await window.claude.use("sample")}catch(e){s=null}
-if(s){smp=s;ready(true,"Хариулт AI-аас гарах тул алдаатай байж болно, чухал зүйлээ багшаасаа шалгаарай. Анх асуухад Claude ашиглах зөвшөөрөл асууна.")}else{ready(false,"AI туслах энэ харагдацад ажиллахгүй байна. Claude-д нэвтэрсэн үед ажиллана.")}})();
+ready(true,"Gemini AI туслах бэлэн боллоо.");
 
 async function send(q,quiz){q=(q||"").trim();if(!q||busy||!smp)return;
 var wasQuiz=quizOn;if(quiz)quizOn=true;

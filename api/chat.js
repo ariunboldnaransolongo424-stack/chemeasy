@@ -27,14 +27,11 @@ module.exports = async function handler(req, res) {
       }
     );
 
-    const data = await response.json();
+   const data = await response.json();
 
-    const reply =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      "Уучлаарай, хариулт олдсонгүй.";
-
-    return res.status(200).json({ reply });
-
+return res.status(200).json({
+  reply: JSON.stringify(data)
+});
   } catch (error) {
     return res.status(500).json({
       reply: error.message

@@ -7,7 +7,7 @@ module.exports = async function handler(req, res) {
     const apiKey = process.env.GEMINI_API_KEY;
 
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
       {
         method: "POST",
         headers: {
@@ -29,11 +29,12 @@ module.exports = async function handler(req, res) {
 
    const data = await response.json();
 
-return res.status(200).json({
-  reply: JSON.stringify(data)
-});
-  } catch (error) {
-    return res.status(500).json({
+const reply =
+  data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+  "Уучлаарай, хариулт олдсонгүй.";
+
+return res.status(200).json({ reply });
+
       reply: error.message
     });
   }

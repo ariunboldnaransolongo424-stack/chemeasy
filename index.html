@@ -426,101 +426,66 @@ qz.onclick=function(){send("Мини шалгалт өгье. Эхний асу�
 gr.onchange=function(){grade=gr.value;try{localStorage.setItem("ai_grade",grade)}catch(e){}add("a","Ойлголоо! Одооноос "+grade+"-р ангийн түвшинд тохируулж тайлбарлана.")};
 rst.onclick=function(){if(busy)return;turns=[];quizOn=false;msgs.textContent="";hello();lock()};
 </script>
-<div id="aiRobot" title="ChemEasy AI туслах">
-  <div class="robot-head">
-    <div class="robot-eyes">
-      <span></span>
-      <span></span>
-    </div>
-    <div class="robot-mouth"></div>
-  </div>
-  <div class="robot-body">🧪</div>
-  <div class="robot-label">AI туслах</div>
+<!-- ChemEasy interactive robot pet: visual in this file was generated with Microsoft Copilot. -->
+<div id="petDock" aria-label="ChemEasy робот туслах">
+  <div id="petBubble" role="status" aria-live="polite">Сайн уу! 🧪 Над дээр дараарай.</div>
+  <button type="button" id="aiRobot" aria-label="AI туслах хэсэг рүү очих" title="AI туслах руу очих">
+    <span class="petAntenna"></span>
+    <span class="petHead"><span class="petFace"><span class="petEyes"><i></i><i></i></span><span class="petCheeks"><i></i><i></i></span><span class="petMouth"></span></span></span>
+    <span class="petArms"><i></i><i></i></span>
+    <span class="petBody"><span>⚗️</span></span>
+    <span class="petFeet"><i></i><i></i></span>
+    <span class="petLabel">ChemEasy Pet</span>
+  </button>
+  <button type="button" id="petVoice" aria-label="Дуугаар уншихыг асаах" aria-pressed="false" title="AI хариултыг дуугаар унших">🔇 Дуу</button>
 </div>
-
 <style>
-#aiRobot {
-  position: fixed;
-  bottom: 90px;
-  right: 25px;
-  z-index: 9999;
-  cursor: pointer;
-  text-align: center;
-  animation: robotFloat 3s ease-in-out infinite;
-}
-
-.robot-head {
-  width: 100px;
-  height: 85px;
-  border-radius: 35px;
-  background: linear-gradient(135deg,#fff,#68d8ff);
-  box-shadow: inset -12px -8px 18px #399ac4,
-              0 12px 25px #0005;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.robot-eyes {
-  display: flex;
-  gap: 20px;
-}
-
-.robot-eyes span {
-  width: 15px;
-  height: 20px;
-  background: #003cff;
-  border-radius: 50%;
-  animation: blink 4s infinite;
-}
-
-.robot-mouth {
-  width: 30px;
-  height: 8px;
-  background: #003cff;
-  border-radius: 50%;
-  margin-top: 12px;
-}
-
-.robot-body {
-  width: 70px;
-  height: 55px;
-  background: linear-gradient(135deg,#fff,#00aaff);
-  border-radius: 20px;
-  margin: 5px auto;
-  padding-top: 12px;
-  box-sizing: border-box;
-  box-shadow: 0 8px 15px #0004;
-}
-
-.robot-label {
-  color: white;
-  background: #0077ff;
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-}
-
-@keyframes robotFloat {
-  0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-12px)}
-}
-
-@keyframes blink {
-  0%,45%,55%,100% {transform:scaleY(1)}
-  50% {transform:scaleY(.1)}
-}
-
-#aiRobot.talking .robot-mouth {
-  animation: robotTalk .25s infinite alternate;
-}
-
-@keyframes robotTalk {
-  from {height:5px}
-  to {height:18px}
-}
+#petDock{position:fixed;right:clamp(8px,2vw,24px);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:center;width:126px;pointer-events:none}
+#petDock>*{pointer-events:auto}
+#petBubble{font:600 12px/1.4 system-ui,sans-serif;text-align:center;color:var(--ink);background:var(--card);border:1px solid var(--pri);border-radius:13px;padding:8px;box-shadow:0 5px 16px #0003;max-width:180px;width:max-content;min-width:110px;margin-bottom:8px;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+#petDock:hover #petBubble,#petDock:focus-within #petBubble,#petDock.speaking #petBubble,#petDock.greeting #petBubble{opacity:1;transform:translateY(0)}
+#aiRobot{border:0;background:none;padding:0;width:120px;display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative;isolation:isolate;filter:drop-shadow(0 8px 8px #0005);animation:petFloat 3s ease-in-out infinite;color:var(--ink)}
+#aiRobot .petAntenna{width:6px;height:15px;background:linear-gradient(90deg,#9ce9f5,#26859e);border-radius:8px;position:relative;display:block;margin-bottom:-2px}
+#aiRobot .petAntenna:before{content:"";position:absolute;top:-9px;left:-5px;width:16px;height:16px;background:#ffc857;border-radius:50%;box-shadow:0 0 10px #ffc85788}
+#aiRobot .petHead{position:relative;width:100px;height:76px;border-radius:32px 32px 29px 29px;background:linear-gradient(125deg,#fff 5%,#d3f7ff 32%,#6bcbe4 72%,#2489ae);border:2px solid #a4f3ff;box-shadow:inset 6px 7px 9px #fff9,inset -9px -7px 13px #12658788,0 4px 4px #16465955;transform:perspective(180px) rotateY(-7deg)}
+#aiRobot .petFace{position:absolute;inset:15px 10px 11px;border-radius:18px;background:linear-gradient(145deg,#092c46,#0b5065);box-shadow:inset 0 2px 7px #0009;border:1px solid #80e5f555}
+#aiRobot .petEyes{display:flex;justify-content:space-around;padding:11px 11px 0}
+#aiRobot .petEyes i{width:13px;height:19px;background:#65f7ff;border-radius:50%;box-shadow:0 0 8px #55eaff;animation:petBlink 5s infinite}
+#aiRobot .petCheeks{position:absolute;inset:28px 8px auto;display:flex;justify-content:space-between}
+#aiRobot .petCheeks i{height:6px;width:12px;border-radius:50%;background:#ff8fc2;opacity:.8}
+#aiRobot .petMouth{display:block;width:21px;height:7px;border-bottom:3px solid #7efaff;border-radius:0 0 50% 50%;margin:0 auto}
+#aiRobot .petArms{position:absolute;top:95px;width:115px;display:flex;justify-content:space-between}
+#aiRobot .petArms i{width:21px;height:38px;border-radius:14px;background:linear-gradient(90deg,#d8f9ff,#31a3c6);transform:rotate(25deg);border:1px solid #81d9e9}
+#aiRobot .petArms i:last-child{transform:rotate(-25deg)}
+#aiRobot .petBody{width:67px;height:54px;margin-top:4px;display:grid;place-items:center;border-radius:20px 20px 25px 25px;background:linear-gradient(125deg,#fff,#83e4f4 48%,#168ab0);border:2px solid #a6eff8;box-shadow:inset -8px -5px 8px #12648766;position:relative;z-index:1}
+#aiRobot .petBody span{font-size:25px;background:#0a4b60;border-radius:12px;width:38px;height:36px;display:grid;place-items:center}
+#aiRobot .petFeet{display:flex;gap:22px;margin-top:-3px}
+#aiRobot .petFeet i{width:21px;height:13px;border-radius:0 0 10px 10px;background:linear-gradient(#91e8f4,#258eb0)}
+#aiRobot .petLabel{font:700 11px system-ui,sans-serif;background:var(--pri);color:#06282e;padding:4px 9px;border-radius:15px;margin-top:5px;white-space:nowrap}
+#petVoice{font:600 11px system-ui,sans-serif;margin-top:6px;padding:5px 10px;border-radius:15px;border:1px solid var(--line);color:var(--ink);background:var(--card);cursor:pointer}
+#petDock.speaking .petMouth,#petDock.thinking .petMouth{animation:petTalk .24s ease-in-out infinite alternate}
+#petDock.thinking .petAntenna:before{background:#a58bff;box-shadow:0 0 12px #a58bff}
+#petDock.excited .petArms i:first-child{animation:petWave .35s 5 alternate}
+@keyframes petFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes petBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.1)}}
+@keyframes petTalk{from{height:5px;border-radius:50%}to{height:14px;border-radius:50%;background:#67f7ff}}
+@keyframes petWave{to{transform:rotate(70deg) translateY(-8px)}}
+@media(max-width:480px){#petDock{width:86px;right:5px;transform:scale(.77);transform-origin:bottom right}#petBubble{max-width:150px}}
+@media(prefers-reduced-motion:reduce){#aiRobot,#petDock *,#petDock *:before{animation:none!important;transition:none!important}}
 </style>
+<script>
+(function(){
+  const dock=document.getElementById('petDock'),robot=document.getElementById('aiRobot'),bubble=document.getElementById('petBubble'),voice=document.getElementById('petVoice'),chat=document.getElementById('msgs');
+  let voiceOn=false,lastText='',greetTimer;
+  function say(text,mode='greeting',ms=3500){bubble.textContent=text;dock.classList.remove('greeting','excited');dock.classList.add(mode);clearTimeout(greetTimer);greetTimer=setTimeout(()=>dock.classList.remove(mode),ms)}
+  robot.addEventListener('click',()=>{dock.classList.add('excited');say('Химийн асуултаа асуугаарай! 🧪');document.getElementById('ai').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>{const field=document.getElementById('ci');if(field&&!field.disabled)field.focus({preventScroll:true})},700)});
+  voice.addEventListener('click',()=>{if(!('speechSynthesis' in window)){say('Энэ хөтөч дуугаар уншихыг дэмжихгүй байна.');return}voiceOn=!voiceOn;voice.setAttribute('aria-pressed',String(voiceOn));voice.textContent=voiceOn?'🔊 Дуу':'🔇 Дуу';voice.setAttribute('aria-label',voiceOn?'Дуугаар уншихыг унтраах':'Дуугаар уншихыг асаах');if(!voiceOn){speechSynthesis.cancel();dock.classList.remove('speaking')}say(voiceOn?'Дуугаар уншихыг асаалаа.':'Дууг унтраалаа.')});
+  function speak(text){if(!voiceOn||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/\[\[(?:slide|test|video|podcast|medle|LEVEL:[^\]]+)\]\]/g,'').slice(0,1500));u.lang='mn-MN';u.rate=.93;u.onstart=()=>dock.classList.add('speaking');u.onend=u.onerror=()=>dock.classList.remove('speaking');speechSynthesis.speak(u)}
+  function update(){const nodes=chat.querySelectorAll('.m.a');if(!nodes.length)return;const t=nodes[nodes.length-1].textContent.trim();if(t==='Бодож байна…'){dock.classList.add('thinking');bubble.textContent='Бодож байна… ⚗️';dock.classList.add('greeting');return}dock.classList.remove('thinking');if(t!==lastText){lastText=t;if(nodes.length>1){say('Хариулт бэлэн! ✨','greeting',5000);dock.classList.add('excited');speak(t)}}}
+  new MutationObserver(update).observe(chat,{childList:true,subtree:true,characterData:true});update();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&'speechSynthesis' in window){speechSynthesis.cancel();dock.classList.remove('speaking')}});
+})();
+</script>
 
 </body>
 </html>

@@ -19,10 +19,13 @@ module.exports = async function handler(req, res) {
           contents: [
             {
               parts: [
-                {
-                  text: req.body.message
-                }
-              ]
+  {
+    text: `Чи 10-р ангийн химийн багшийн AI туслах. Шууд асуултад товч бөгөөд ойлгомжтой хариул. Өөрийгөө дахин дахин танилцуулах хэрэггүй. Хариултаа монгол хэлээр өг.
+
+Асуулт:
+${req.body.message}`
+  }
+]
             }
           ]
         })
